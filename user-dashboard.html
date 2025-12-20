@@ -25,7 +25,7 @@
             </div>
             <nav class="sidebar-nav">
                 <a href="#" class="active" onclick="switchTab('tree')"><i class="ph-duotone ph-tree"></i> Mi Árbol</a>
-                <a href="#" onclick="switchTab('social')"><i class="ph-duotone ph-users"></i> Social</a>
+                <a href="#" onclick="switchTab('social')"><i class="ph-duotone ph-users"></i> Hacer Raíces</a>
                 <a href="#" onclick="switchTab('validation')"><i class="ph-duotone ph-camera"></i> Validación</a>
                 <a href="#" onclick="switchTab('missions')"><i class="ph-duotone ph-list-checks"></i> Misiones</a>
                 <a href="recycling-simulation.html"><i class="ph-duotone ph-recycle"></i> Simulador</a>
@@ -109,23 +109,128 @@
                 </div>
             </div>
 
-            <!-- Tab: Social Feed -->
+            <!-- Tab: Social Feed (Hacer Raíces) -->
             <div id="tab-social" class="dashboard-tab">
-                <div class="section-title">
-                    <h3>Comunidad Verde</h3>
-                    <p>Interactúa y gana recompensas (Likes = EXP, Shares = MV).</p>
-                </div>
-
-                <div class="create-post-box">
-                    <textarea placeholder="¿Qué hiciste por el planeta hoy?"></textarea>
-                    <div class="post-tools">
-                        <button class="btn-icon"><i class="ph-image"></i></button>
-                        <button class="btn btn-primary btn-sm">Publicar</button>
+                <div class="social-hero">
+                    <div class="section-title" style="margin-bottom: 5px;">
+                        <h3>Hacer Raíces</h3>
+                        <div class="header-actions">
+                            <!-- Filters Could Go Here -->
+                        </div>
                     </div>
+                    <p>Conecta a través del impacto. Cada reseña válida fortalece el ecosistema.</p>
                 </div>
 
-                <div id="social-feed-container">
-                    <!-- Posts injected by JS -->
+                <div class="social-layout">
+                    <!-- Left Column: Feed -->
+                    <div class="social-main">
+                        <!-- Post Creator -->
+                        <div class="create-post-enhanced">
+                            <div class="create-post-header">
+                                <img src="https://ui-avatars.com/api/?name=Alex+P&background=81C784&color=fff"
+                                    alt="User" class="user-avatar-sm">
+                                <strong>Comparte tu impacto</strong>
+                            </div>
+                            <div class="post-input-area">
+                                <textarea id="post-text"
+                                    placeholder="¿Qué acción ecológica realizaste hoy? Cuéntanos tu experiencia..."></textarea>
+
+                                <div class="media-upload-zone" id="media-dropzone"
+                                    onclick="document.getElementById('post-media-input').click()">
+                                    <i class="ph-duotone ph-camera-plus"></i>
+                                    <p>Foto o Video Obligatorio (Prueba Real)</p>
+                                    <input type="file" id="post-media-input" accept="image/*,video/*"
+                                        style="display: none;" onchange="handleFileSelect(this)">
+                                </div>
+                                <div id="file-preview-name"
+                                    style="text-align: center; color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">
+                                </div>
+
+                                <div class="post-options">
+                                    <select class="select-company" id="post-company">
+                                        <option value="">Selecciona Empresa (Opcional)</option>
+                                        <option value="EcoStore Ltda.">EcoStore Ltda.</option>
+                                        <option value="Green Café">Green Café</option>
+                                        <option value="BiciTaller Pro">BiciTaller Pro</option>
+                                    </select>
+
+                                    <div class="rating-input" style="display: flex; align-items: center; gap: 5px;">
+                                        <span>Calificación:</span>
+                                        <select class="select-company" id="post-rating">
+                                            <option value="5">5 Estrellas</option>
+                                            <option value="4">4 Estrellas</option>
+                                            <option value="3">3 Estrellas</option>
+                                        </select>
+                                    </div>
+
+                                    <button class="btn btn-primary" onclick="submitSocialPost()">
+                                        <i class="ph-paper-plane-right"></i> Publicar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feed Container -->
+                        <div id="social-feed-container">
+                            <!-- Posts injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Sidebar -->
+                    <div class="social-sidebar">
+
+                        <!-- Connections Panel -->
+                        <div class="roots-panel">
+                            <h3><i class="ph-duotone ph-tree-structure"></i> Mis Raíces</h3>
+                            <div class="connections-list">
+                                <div class="connection-card">
+                                    <div class="user-min-info">
+                                        <img src="https://ui-avatars.com/api/?name=Maria+G&background=random"
+                                            alt="User">
+                                        <div>
+                                            <strong>Maria G.</strong>
+                                            <div style="font-size: 0.8rem; color: #666;">Amante del reciclaje</div>
+                                        </div>
+                                    </div>
+                                    <button class="connect-btn"><i class="ph-plus"></i></button>
+                                </div>
+                                <div class="connection-card">
+                                    <div class="user-min-info">
+                                        <img src="https://ui-avatars.com/api/?name=Juan+P&background=random" alt="User">
+                                        <div>
+                                            <strong>Juan P.</strong>
+                                            <div style="font-size: 0.8rem; color: #666;">Bici-usuario</div>
+                                        </div>
+                                    </div>
+                                    <button class="connect-btn"><i class="ph-plus"></i></button>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <small>Raíces compartidas:</small>
+                                <div class="shared-roots-visual" title="Visualización de conexiones ecológicas"></div>
+                            </div>
+                        </div>
+
+                        <!-- Ranking Panel -->
+                        <div class="roots-panel">
+                            <h3><i class="ph-duotone ph-trophy"></i> Top Empresas</h3>
+                            <div class="ranking-widget">
+                                <div class="ranking-widget-item">
+                                    <span>1. EcoStore Ltda.</span>
+                                    <span class="ranking-score">1540 pts</span>
+                                </div>
+                                <div class="ranking-widget-item">
+                                    <span>2. Green Café</span>
+                                    <span class="ranking-score">1250 pts</span>
+                                </div>
+                                <div class="ranking-widget-item">
+                                    <span>3. BiciTaller Pro</span>
+                                    <span class="ranking-score">980 pts</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
 
